@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Details - SVBF South Admin</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body data-page="order-detail">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img class="sidebar__mark" src="../images/groupkart_icon_variant.png" alt="" />
+          <span>Seva Admin</span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Admin navigation">
+          <a class="sidebar__link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar__link" href="products.html">Products</a>
+          <a class="sidebar__link is-active" href="orders.html">Orders</a>
+          <a class="sidebar__link" href="settings.html">Settings</a>
+        </nav>
+
+        <button class="sidebar__logout" type="button" data-logout>Logout</button>
+      </aside>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Order Details</h1>
+            <p>
+              <a href="orders.html" class="back-link">← Back to Orders</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="order-detail-loading" data-loading-state>
+          <div class="card">
+            <div class="card__body">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line skeleton-line--short"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-detail-content" data-order-content style="display: none;">
+          <!-- Customer Information -->
+          <div class="card">
+            <div class="card__header">
+              <h2>Customer Information</h2>
+            </div>
+            <div class="card__body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Order ID</label>
+                  <span data-order-id>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Customer Name</label>
+                  <span data-customer-name>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Email</label>
+                  <span data-customer-email>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Phone</label>
+                  <span data-customer-phone>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Order Date</label>
+                  <span data-order-date>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Payment Status</label>
+                  <span data-payment-status>-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Information -->
+          <div class="card">
+            <div class="card__header">
+              <h2>Payment Information</h2>
+            </div>
+            <div class="card__body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Total Amount</label>
+                  <span class="amount-large" data-order-amount>-</span>
+                </div>
+                <div class="info-item">
+                  <label>Stripe Payment ID</label>
+                  <span class="font-mono" data-stripe-id>-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Ordered -->
+          <div class="card">
+            <div class="card__header">
+              <h2>Products Ordered</h2>
+            </div>
+            <div class="card__body">
+              <div class="products-list" data-products-list>
+                <!-- Products will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert--error" data-alert role="alert"></div>
+      </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

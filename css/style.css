@@ -2135,3 +2135,309 @@ ul {
     transform: none;
   }
 }
+
+/* --- Contributions page ------------------------------------------------- */
+.contributions-loading {
+  margin-bottom: var(--space-5);
+}
+
+.contributions-list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contribution-card {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.contribution-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.contribution-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contribution-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.contribution-card__date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-badge--success {
+  background-color: #e9f7ee;
+  color: var(--color-success);
+}
+
+.status-badge--pending {
+  background-color: var(--color-accent-soft);
+  color: #c77d00;
+}
+
+.contribution-card__items {
+  padding: var(--space-4) 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.contribution-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.contribution-item__media {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-primary-soft);
+}
+
+.contribution-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contribution-item__name {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--color-text);
+}
+
+.contribution-item__qty {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.contribution-item__amount {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.contribution-card__footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.contribution-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.contribution-total__amount {
+  font-size: 1.35rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.contribution-summary {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-5) 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.contribution-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.contribution-email-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.success-actions {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* --- Contact page ------------------------------------------------------- */
+.contact-info-card {
+  background: #2a0d16;
+  border-color: #2a0d16;
+  margin-bottom: var(--space-6);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-info-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-info-item:first-child {
+  padding-top: 0;
+}
+
+.contact-info-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.contact-info-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-info-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.contact-info-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.contact-info-value a {
+  color: #fff;
+  transition: color 0.18s var(--ease);
+}
+
+.contact-info-value a:hover {
+  color: var(--color-accent);
+}
+
+.contact-form-panel {
+  margin-top: var(--space-6);
+}
+
+.field__textarea {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.form-alert {
+  display: none;
+  margin-top: var(--space-4);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.form-alert.is-visible {
+  display: block;
+}
+
+.form-alert--error {
+  background: #fdecec;
+  color: var(--color-danger);
+}
+
+.form-alert--success {
+  background: #e9f7ee;
+  color: var(--color-success);
+}
+/* --- Payment section button styling ------------------------------------ */
+[data-step="4"] .btn {
+  margin-top: var(--space-4);
+}
+
+[data-step="4"] .pay-note {
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+}

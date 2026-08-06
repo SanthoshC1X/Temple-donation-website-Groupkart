@@ -204,7 +204,7 @@
 
   /* --- Submit ----------------------------------------------------------- */
 
-  function persistAndRedirect(orderId, amount, person) {
+  function persistAndRedirect(orderId, amount, person, items) {
     try {
       window.sessionStorage.setItem(
         "temple-last-order",
@@ -212,6 +212,21 @@
           orderId: orderId,
           amount: amount,
           email: person.email,
+        })
+      );
+
+      // Store full order details for contributions page
+      window.sessionStorage.setItem(
+        "temple-order-" + orderId,
+        JSON.stringify({
+          orderId: orderId,
+          date: new Date().toISOString(),
+          amount: amount,
+          paymentStatus: "Paid",
+          items: items,
+          customerName: person.name,
+          customerEmail: person.email,
+          customerPhone: person.phone,
         })
       );
     } catch (err) {
@@ -285,7 +300,7 @@
           paymentIntentId: intent.id || paymentIntentId,
           paymentStatus: "Paid",
         }).then(function (saved) {
-          persistAndRedirect(saved.orderId, amount, person);
+          persistAndRedirect(saved.orderId, amount, person, items);
         });
       })
       .catch(function (err) {

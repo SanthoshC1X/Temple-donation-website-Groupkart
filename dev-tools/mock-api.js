@@ -290,6 +290,7 @@ function saveOrder(order) {
     email: String(order.email || "").trim(),
     phone: String(order.phone || "").trim(),
     products: priced.lines.map((l) => l.name + " x" + l.qty).join(", "),
+    productDetails: priced.lines, // Store detailed product info
     amount: priced.total,
     stripePaymentId: String(order.paymentIntentId),
     paymentStatus: String(order.paymentStatus || "Paid"),
@@ -334,11 +335,27 @@ async function handleGet(res, params) {
     case "products/all":
       requireAuth(token);
       return ok(res, listProducts(false));
+    case "bootstrap":
+      // Same shape as Code.gs: everything the home page needs in one call.
+      return ok(res, {
+        products: listProducts(true),
+        settings: withLegacyAliases(readData().settings),
+      });
+
     case "settings":
       return ok(res, withLegacyAliases(readData().settings));
     case "orders":
       requireAuth(token);
       return ok(res, readOrders().reverse());
+    case "order": {
+      requireAuth(token);
+      const orderId = params.get("orderId");
+      if (!orderId) throw new Error("Order ID is required");
+      const orders = readOrders();
+      const order = orders.find((o) => o.orderId === orderId);
+      if (!order) throw new Error("Order not found: " + orderId);
+      return ok(res, order);
+    }
     case "stats":
       requireAuth(token);
       return ok(res, dashboardStats());

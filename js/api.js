@@ -12,8 +12,10 @@
 window.CONFIG = {
   // Apps Script Web App URL, e.g.
   // https://script.google.com/macros/s/AKfycb.../exec
-  API_BASE:
-    "https://script.google.com/macros/s/AKfycbw2e845jlRJ8i6Xr-LUpVgwhNGThbiGFhzuCB4OL5i2WtchBX5g-HAJtOkpR6lr2aSb/exec",
+  // Demo mode: local mock. Deployed Apps Script URL (swap back when needed):
+  // DEPLOYED APPS SCRIPT URL:
+  // https://script.google.com/macros/s/AKfycbw2e845jlRJ8i6Xr-LUpVgwhNGThbiGFhzuCB4OL5i2WtchBX5g-HAJtOkpR6lr2aSb/exec
+  API_BASE: "http://localhost:8787/api",
 
   // Stripe publishable key (safe to expose), e.g. pk_live_... / pk_test_...
   // Test mode key - swap for the pk_live_... key before going live.
@@ -110,6 +112,16 @@ window.CONFIG = {
     get: get,
     post: post,
 
+    /**
+     * GET /bootstrap -> { products, settings }
+     * Everything the home page needs in one request. Apps Script serialises
+     * requests from the same visitor, so two calls cost two full script
+     * executions - this halves the wait. Server-side cached for 5 minutes.
+     */
+    getBootstrap: function () {
+      return get("bootstrap");
+    },
+
     /** GET /products -> [{ id, image, name, description, price, active }] */
     getProducts: function () {
       return get("products");
@@ -135,6 +147,15 @@ window.CONFIG = {
      */
     saveOrder: function (order) {
       return post("order/save", order);
+    },
+
+    /**
+     * GET /orders -> [{ orderId, date, amount, items, paymentStatus }]
+     * @param {string} email - Customer email to fetch orders
+     * @returns {Promise<Array>}
+     */
+    getOrders: function (email) {
+      return get("orders", { email: email });
     },
   };
 })(window);

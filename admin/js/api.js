@@ -5,8 +5,10 @@
 
 window.ADMIN_CONFIG = {
   // Same Apps Script Web App /exec URL used by the public site (js/api.js).
-  API_BASE:
-    "https://script.google.com/macros/s/AKfycbw2e845jlRJ8i6Xr-LUpVgwhNGThbiGFhzuCB4OL5i2WtchBX5g-HAJtOkpR6lr2aSb/exec",
+  // Demo mode: local mock. Deployed Apps Script URL (swap back when needed):
+  // DEPLOYED APPS SCRIPT URL:
+  // https://script.google.com/macros/s/AKfycbw2e845jlRJ8i6Xr-LUpVgwhNGThbiGFhzuCB4OL5i2WtchBX5g-HAJtOkpR6lr2aSb/exec
+  API_BASE: "http://localhost:8787/api",
   CURRENCY_SYMBOL: "$",
 };
 
@@ -174,6 +176,10 @@ window.ADMIN_CONFIG = {
 
     getOrders: function () {
       return get("orders", { token: AdminSession.token() });
+    },
+
+    getOrder: function (orderId) {
+      return get("order", { token: AdminSession.token(), orderId: orderId });
     },
 
     getSettings: function () {

@@ -20,7 +20,7 @@
       "name": "Naivedyam & Prasadam Kit",
       "tagline": "For Offering & Distribution",
       "description": "Laddu Mix, Puliyodarai Mix\nChakkara Pongal Mix\nGhee, Jaggery, Dry Fruits\nAppalam, Vadam, Pickle\nNaivedyam & Prasadam Items",
-      "price": 151,
+      "price": 101,
       "active": true
     },
     {
@@ -29,7 +29,7 @@
       "name": "Festival Alankaram Kit",
       "tagline": "For Deity Decoration",
       "description": "Silk Vastram (Saree/Angavastram)\nDeity Ornaments\nGarland & Flowers (Artificial)\nKumkum, Chandanam, Kasturi\nAlankaram Accessories",
-      "price": 251,
+      "price": 201,
       "active": true
     },
     {
@@ -38,7 +38,7 @@
       "name": "Veda & Vidya Support Kit",
       "tagline": "For Education & Culture",
       "description": "Spiritual Books & Scriptures\nVeda Learning Support Materials\nSlates, Notebooks, Pens\nKids Activity & Culture Books\nSupport for Cultural Education",
-      "price": 101,
+      "price": 501,
       "active": true
     }
   ],
@@ -59,8 +59,8 @@
     "hero.badge3": "100% Towards Seva",
     "about.style": "1",
     "about.eyebrow": "Our Temple",
-    "about.title": "About Our Temple",
-    "about.text": "Sri Sharadamba Temple (SVBF South) serves devotees through daily poojas, festivals, cultural programs and community seva. Every offering you sponsor is sourced with the same devotion shown in the sanctum, then carried from India to the temple in Houston.",
+    "about.title": "About Groupkart",
+    "about.text": "GroupKart makes it easy for devotees around the world to support temples through meaningful donations. With your contribution, we source authentic pooja and seva items from India and deliver them to our trusted partner temples. Every donation helps temples continue their daily poojas, festivals, cultural programs, and community services.",
     "about.image": "images/temple-about.jpg",
     "combos.style": "1",
     "combos.eyebrow": "Sponsor a Seva",

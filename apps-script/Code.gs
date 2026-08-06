@@ -33,6 +33,7 @@
 var SHEET_PRODUCTS = 'Products';
 var SHEET_ORDERS = 'Orders';
 var SHEET_SETTINGS = 'Settings';
+var SHEET_USERS = 'Users';
 
 /**
  * Tagline is the short line under the name ("For Daily Poojas").
@@ -51,13 +52,27 @@ var PRODUCT_HEADERS = [
   'Gallery'
 ];
 
+var USER_HEADERS = [
+  'User ID',
+  'Name',
+  'Email',
+  'Phone',
+  'Device ID',
+  'Created Date',
+  'Last Order Date',
+  'Total Orders',
+  'Total Spent'
+];
+
 var ORDER_HEADERS = [
   'Order ID',
+  'User ID',
   'Date',
   'Customer Name',
   'Email',
   'Phone',
   'Products',
+  'Product Details', // JSON string of detailed product info
   'Amount',
   'Stripe Payment ID',
   'Payment Status'
@@ -183,6 +198,7 @@ var DEFAULT_SETTINGS = [
 
   ['temple.name', 'SVBF South (Sri Sharadamba Temple)'],
   ['temple.address', 'Houston, TX\nUnited States'],
+  ['temple.timings', 'Mon – Sun: 8:00 AM – 8:00 PM'],
   ['contact.email', ''],
   ['contact.phone', ''],
 
@@ -216,6 +232,11 @@ function doGet(e) {
       case 'orders':
         requireAuth(params.token);
         return ok(listOrders());
+      case 'order':
+        requireAuth(params.token);
+        var orderId = params.orderId;
+        if (!orderId) return fail('Order ID is required');
+        return ok(getOrderById(orderId));
       case 'stats':
         requireAuth(params.token);
         return ok(dashboardStats());
@@ -922,6 +943,7 @@ function saveOrder(order) {
       String(order.email || '').trim(),
       String(order.phone || '').trim(),
       describeItems(priced.lines),
+      JSON.stringify(priced.lines), // Store detailed product info as JSON
       priced.total,
       String(order.paymentIntentId),
       String(order.paymentStatus || 'Paid')
@@ -939,6 +961,13 @@ function listOrders() {
       return row[0] !== '' && row[0] !== null;
     })
     .map(function (row) {
+      var productDetails = [];
+      try {
+        productDetails = JSON.parse(String(row[6] || '[]'));
+      } catch (err) {
+        productDetails = [];
+      }
+      
       return {
         orderId: String(row[0]),
         date: row[1] instanceof Date ? row[1].toISOString() : String(row[1]),
@@ -946,12 +975,26 @@ function listOrders() {
         email: String(row[3] || ''),
         phone: String(row[4] || ''),
         products: String(row[5] || ''),
-        amount: Number(row[6]) || 0,
-        stripePaymentId: String(row[7] || ''),
-        paymentStatus: String(row[8] || '')
+        productDetails: productDetails, // Detailed product info
+        amount: Number(row[7]) || 0, // Updated column index
+        stripePaymentId: String(row[8] || ''), // Updated column index
+        paymentStatus: String(row[9] || '') // Updated column index
       };
     })
     .reverse(); // newest first
+}
+
+function getOrderById(orderId) {
+  var orders = listOrders();
+  var order = orders.find(function(o) {
+    return o.orderId === orderId;
+  });
+  
+  if (!order) {
+    throw new Error('Order not found: ' + orderId);
+  }
+  
+  return order;
 }
 
 /* ==========================================================================

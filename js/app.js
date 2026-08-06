@@ -48,7 +48,38 @@
    * rather than scrolls - swiping a background under the CTA would fight with
    * the button. With one image nothing changes.
    */
+  /**
+   * Undo a previous mount. renderSettings can run more than once - the page
+   * paints from the localStorage cache first, then again after the network
+   * refresh - and without this the second pass appends a second set of slides,
+   * a second dot bar and a second timer.
+   */
+  var heroSlideshow = null;
+
+  function teardownHeroSlideshow() {
+    if (!heroSlideshow) return;
+
+    window.clearInterval(heroSlideshow.timer);
+
+    heroSlideshow.clones.forEach(function (img) {
+      if (img.parentNode) img.parentNode.removeChild(img);
+    });
+    if (heroSlideshow.dotBar && heroSlideshow.dotBar.parentNode) {
+      heroSlideshow.dotBar.parentNode.removeChild(heroSlideshow.dotBar);
+    }
+    if (heroSlideshow.base) {
+      heroSlideshow.base.classList.remove("hero__bg--slide", "is-active");
+    }
+    if (heroSlideshow.hero) {
+      heroSlideshow.hero.classList.remove("hero--slideshow");
+    }
+
+    heroSlideshow = null;
+  }
+
   function mountHeroSlideshow(settings) {
+    teardownHeroSlideshow();
+
     var hero = UI.qs('[data-section="hero"]');
     var base = UI.qs(".hero__bg");
     if (!hero || !base) return;
@@ -115,10 +146,20 @@
         window.clearInterval(timer);
         show(index);
         start(); // a tap re-arms the clock, so the chosen slide gets its turn
+        heroSlideshow.timer = timer;
       });
     });
 
     start();
+
+    // Remembered so a second render can clean all of this up.
+    heroSlideshow = {
+      hero: hero,
+      base: base,
+      dotBar: dotBar,
+      clones: slides.slice(1),
+      timer: timer,
+    };
   }
 
   function renderSettings(settings) {
@@ -403,6 +444,74 @@
       });
   }
 
+  /* --- Cache-first loading ----------------------------------------------- */
+
+  var BOOTSTRAP_KEY = "temple-bootstrap-v1";
+
+  function readCachedContent() {
+    try {
+      var parsed = JSON.parse(
+        window.localStorage.getItem(BOOTSTRAP_KEY) || "null"
+      );
+      if (parsed && parsed.settings && parsed.products) return parsed;
+    } catch (err) {
+      /* corrupt or unavailable - just fetch */
+    }
+    return null;
+  }
+
+  function cacheContent(payload) {
+    try {
+      window.localStorage.setItem(BOOTSTRAP_KEY, JSON.stringify(payload));
+    } catch (err) {
+      /* private mode or quota - caching is an optimisation, not a requirement */
+    }
+  }
+
+  function applyContent(payload) {
+    if (!payload) return;
+    if (payload.settings) renderSettings(payload.settings);
+    if (payload.products) renderProducts(payload.products);
+  }
+
+  /**
+   * Paint from the last known good payload straight away, then revalidate in
+   * the background. A returning visitor sees the page at once no matter how
+   * slow the backend is; only a first-ever visit waits on the network.
+   *
+   * If the refresh fails but we painted from cache, stay quiet - the visitor
+   * has a working page and does not need to see a backend error.
+   */
+  function loadContent() {
+    var grid = UI.qs("[data-product-grid]");
+    var cached = readCachedContent();
+
+    if (cached) {
+      applyContent(cached);
+    } else if (grid) {
+      grid.innerHTML = skeletonMarkup(3);
+    }
+
+    return API.getBootstrap()
+      .then(function (payload) {
+        cacheContent(payload);
+        applyContent(payload);
+      })
+      .catch(function (err) {
+        if (cached) {
+          console.error("Content refresh failed, showing cached:", err.message);
+          return;
+        }
+        if (grid) {
+          grid.innerHTML =
+            '<div class="error-state">We could not load the Seva Hampers. ' +
+            UI.escapeHtml(err.message) +
+            ' <button class="btn btn--outline" type="button" data-retry-products>' +
+            "Try again</button></div>";
+        }
+      });
+  }
+
   /* --- Cart drawer ------------------------------------------------------ */
 
   function openDrawer() {
@@ -605,8 +714,7 @@
       return;
     }
 
-    loadSettings();
-    loadProducts();
+    loadContent();
   }
 
   document.addEventListener("DOMContentLoaded", init);

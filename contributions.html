@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Contributions - SVBF South</title>
+    <meta name="description" content="View your donation history and contributions to the temple." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="header-back" href="index.html" aria-label="Back to home">
+          <span aria-hidden="true">&#8249;</span>
+        </a>
+
+        <a class="brand" href="index.html">
+          <img
+            class="brand__mark"
+            src="images/groupkart_icon_variant.png"
+            data-image="brand.logo"
+            alt=""
+          />
+          <span class="brand__text">
+            <span data-text="brand.name">SVBF South</span>
+            <small data-text="brand.subname">Sri Sharadamba Temple</small>
+          </span>
+        </a>
+
+        <nav class="nav" data-nav aria-label="Main navigation">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="index.html#hampers">Seva Hampers</a>
+          <a class="nav__link" href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="cart-btn" href="index.html#hampers">
+            <span aria-hidden="true">&#128722;</span>
+            <span class="cart-btn__label">Cart</span>
+            <span class="cart-btn__count" data-cart-count hidden>0</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container page-head">
+        <span class="eyebrow">Your Seva History</span>
+        <h1 class="section-title">My Contributions</h1>
+        <p class="section-subtitle">
+          Thank you for your continued support and devotion to Sri Sharadamba Temple.
+        </p>
+      </div>
+
+      <div class="container section--tight">
+        <!-- Loading State -->
+        <div class="contributions-loading" data-loading-state>
+          <div class="panel">
+            <div class="skeleton-card__body">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line skeleton-line--short"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" data-error-state hidden>
+          <p>Unable to load your contributions at this time.</p>
+          <p>Please enter your email address to view your donation history.</p>
+          <div class="contribution-email-form">
+            <input 
+              type="email" 
+              class="field__input" 
+              id="user-email" 
+              placeholder="Enter your email address"
+              style="max-width: 400px; margin: 16px auto;"
+            />
+            <button class="btn btn--primary" onclick="window.loadContributionsByEmail()">
+              View My Contributions
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="panel" data-empty-state hidden>
+          <div class="empty-state">
+            <div class="empty-state__icon" aria-hidden="true">&#128591;</div>
+            <p>No contributions found yet.</p>
+            <p>Your generous donations will appear here after checkout.</p>
+            <a class="btn btn--primary" href="index.html#hampers">Make Your First Donation</a>
+          </div>
+        </div>
+
+        <!-- Contributions List -->
+        <div class="contributions-list" data-contributions-list></div>
+
+        <!-- Summary Card -->
+        <div class="contribution-summary panel" data-summary-card hidden>
+          <h2 class="panel__title">
+            <span aria-hidden="true">&#128591;</span> Your Impact
+          </h2>
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-value" data-total-donations>0</div>
+              <div class="stat-label">Total Donations</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-total-amount>$0</div>
+              <div class="stat-label">Total Contributed</div>
+            </div>
+          </div>
+          <p class="contribution-note">
+            <span aria-hidden="true">&#10084;</span>
+            100% of your donations support Temple Poojas, Festivals &amp; Community Seva.
+            May Goddess Sharadamba bless you abundantly.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__bottom">
+          <span>
+            &copy; <span data-year>2026</span> SVBF South (Sri Sharadamba
+            Temple). All rights reserved.
+          </span>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/contributions.js"></script>
+  </body>
+</html>

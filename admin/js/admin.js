@@ -538,21 +538,17 @@
     function render(orders) {
       if (!orders.length) {
         tbody.innerHTML =
-          '<tr><td colspan="9"><div class="state">No orders found.</div></td></tr>';
+          '<tr><td colspan="6"><div class="state">No orders found.</div></td></tr>';
         return;
       }
 
       tbody.innerHTML = orders
         .map(function (order) {
-          var paid = /paid|succeeded/i.test(order.paymentStatus);
           return (
             "<tr>" +
             "<td><strong>" +
             escapeHtml(order.orderId) +
             "</strong></td>" +
-            '<td class="cell-muted">' +
-            escapeHtml(formatDate(order.date)) +
-            "</td>" +
             "<td>" +
             escapeHtml(order.customerName) +
             "</td>" +
@@ -563,23 +559,27 @@
             escapeHtml(order.phone) +
             "</td>" +
             "<td>" +
-            escapeHtml(order.products) +
-            "</td>" +
-            "<td>" +
             money(order.amount) +
             "</td>" +
-            '<td><span class="badge ' +
-            (paid ? "badge--on" : "badge--off") +
-            '">' +
-            escapeHtml(order.paymentStatus || "Unknown") +
-            "</span></td>" +
-            '<td class="cell-mono">' +
-            escapeHtml(order.stripePaymentId) +
+            '<td>' +
+            '<button class="btn btn--sm btn--ghost view-order-btn" ' +
+            'data-order-id="' + escapeHtml(order.orderId) + '" ' +
+            'title="View order details">' +
+            '<span class="eye-icon">👁</span>' +
+            "</button>" +
             "</td>" +
             "</tr>"
           );
         })
         .join("");
+
+      // Add click handlers for view buttons
+      qsa('.view-order-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var orderId = btn.getAttribute('data-order-id');
+          window.location.href = 'order-detail.html?id=' + encodeURIComponent(orderId);
+        });
+      });
     }
 
     function filter(term) {
@@ -616,7 +616,7 @@
     }
 
     tbody.innerHTML =
-      '<tr><td colspan="9"><div class="state">Loading orders...</div></td></tr>';
+      '<tr><td colspan="6"><div class="state">Loading orders...</div></td></tr>';
 
     API.getOrders()
       .then(function (orders) {
@@ -625,7 +625,7 @@
       })
       .catch(function (err) {
         tbody.innerHTML =
-          '<tr><td colspan="9"><div class="state">' +
+          '<tr><td colspan="6"><div class="state">' +
           escapeHtml(err.message) +
           "</div></td></tr>";
       });
@@ -788,6 +788,12 @@
           label: "Temple address",
           type: "textarea",
           hint: "One line each for street, city / state / ZIP and country.",
+        },
+        {
+          key: "temple.timings",
+          label: "Temple timings",
+          type: "text",
+          hint: "E.g., Mon – Sun: 8:00 AM – 8:00 PM",
         },
         { key: "contact.email", label: "Contact email", type: "text" },
         { key: "contact.phone", label: "Contact phone", type: "text" },
@@ -1115,6 +1121,79 @@
     });
   }
 
+  /* --- Order Detail ----------------------------------------------------- */
+
+  function initOrderDetail() {
+    mountLogout();
+
+    // Get order ID from URL parameter
+    var params = new URLSearchParams(window.location.search);
+    var orderId = params.get('id');
+
+    if (!orderId) {
+      showAlert("[data-alert]", "Order ID is required.");
+      return;
+    }
+
+    var loadingState = qs("[data-loading-state]");
+    var orderContent = qs("[data-order-content]");
+
+    function renderOrderDetail(order) {
+      // Customer Information
+      qs("[data-order-id]").textContent = order.orderId;
+      qs("[data-customer-name]").textContent = order.customerName;
+      qs("[data-customer-email]").textContent = order.email;
+      qs("[data-customer-phone]").textContent = order.phone;
+      qs("[data-order-date]").textContent = formatDate(order.date);
+
+      // Payment Status
+      var statusEl = qs("[data-payment-status]");
+      var paid = /paid|succeeded/i.test(order.paymentStatus);
+      statusEl.innerHTML = '<span class="badge ' +
+        (paid ? "badge--on" : "badge--off") +
+        '">' +
+        escapeHtml(order.paymentStatus || "Unknown") +
+        "</span>";
+
+      // Payment Information
+      qs("[data-order-amount]").textContent = money(order.amount);
+      qs("[data-stripe-id]").textContent = order.stripePaymentId;
+
+      // Products
+      var productsList = qs("[data-products-list]");
+      if (order.productDetails && order.productDetails.length > 0) {
+        productsList.innerHTML = order.productDetails.map(function(product) {
+          return (
+            '<div class="product-detail-item">' +
+            '<div class="product-info">' +
+            '<h4>' + escapeHtml(product.name) + '</h4>' +
+            '<p>Quantity: ' + escapeHtml(product.qty) + '</p>' +
+            '<p>Unit Price: ' + money(product.price) + '</p>' +
+            '</div>' +
+            '<div class="product-total">' +
+            money(product.price * product.qty) +
+            '</div>' +
+            '</div>'
+          );
+        }).join('');
+      } else {
+        productsList.innerHTML = '<p class="state">No product details available.</p>';
+      }
+
+      // Show content, hide loading
+      if (loadingState) loadingState.style.display = 'none';
+      if (orderContent) orderContent.style.display = 'block';
+    }
+
+    // Load order details
+    API.getOrder(orderId)
+      .then(renderOrderDetail)
+      .catch(function(err) {
+        if (loadingState) loadingState.style.display = 'none';
+        showAlert("[data-alert]", err.message);
+      });
+  }
+
   /* --- Dispatch --------------------------------------------------------- */
 
   var PAGES = {
@@ -1122,6 +1201,7 @@
     dashboard: initDashboard,
     products: initProducts,
     orders: initOrders,
+    "order-detail": initOrderDetail,
     settings: initSettings,
   };
 
