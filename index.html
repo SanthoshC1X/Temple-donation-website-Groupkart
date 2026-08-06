@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      SVBF South (Sri Sharadamba Temple) - Meaningful Donations. Divine Impact.
+    </title>
+    <meta
+      name="description"
+      content="Sponsor Seva Hampers for Sri Sharadamba Temple (SVBF South). Items are sourced from India and delivered to Houston, TX. 100% of your donation goes towards Temple Poojas, Festivals and Community Seva."
+    />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__mark"
+            src="images/groupkart_icon_variant.png"
+            data-image="brand.logo"
+            alt=""
+          />
+          <span class="brand__text">
+            <span data-text="brand.name">SVBF South</span>
+            <small data-text="brand.subname">Sri Sharadamba Temple</small>
+          </span>
+        </a>
+
+        <nav class="nav" data-nav aria-label="Main navigation">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="#hampers">Seva Hampers</a>
+          <a class="nav__link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="cart-btn"
+            type="button"
+            data-open-cart
+            aria-label="Open your Seva basket"
+          >
+            <span aria-hidden="true">&#128722;</span>
+            <span class="cart-btn__label">Cart</span>
+            <span class="cart-btn__count" data-cart-count hidden>0</span>
+          </button>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <section class="hero" data-section="hero" data-style="1">
+        <img
+          class="hero__bg"
+          src="images/temple-hero.jpg"
+          data-image="hero.image"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="container hero__inner">
+          <!-- wrapper so the phone can put a dark panel behind the copy only,
+               leaving the rest of the photo untouched -->
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-text="hero.eyebrow">
+              Pooja - Culture - Community - Seva
+            </p>
+            <h1 class="hero__title">
+              <span data-text="hero.title">Meaningful Donations.</span>
+              <span data-text="hero.titleAccent">Divine Impact.</span>
+            </h1>
+          </div>
+          <p class="hero__subtitle" data-text="hero.subtitle">
+            Sponsor authentic Seva offerings sourced directly from India and
+            delivered to SVBF South, Houston, TX.
+          </p>
+
+          <div class="hero__cta">
+            <a
+              class="btn btn--accent btn--lg"
+              href="#hampers"
+              data-text="hero.ctaLabel"
+            >
+              Choose Your Seva
+            </a>
+          </div>
+
+          <ul class="trust-badges">
+            <li class="trust-badge">
+              <span aria-hidden="true">&#127800;</span>
+              <span data-text="hero.badge1">Sourced from India</span>
+            </li>
+            <li class="trust-badge">
+              <span aria-hidden="true">&#128230;</span>
+              <span data-text="hero.badge2">Delivered to the Temple</span>
+            </li>
+            <li class="trust-badge">
+              <span aria-hidden="true">&#10084;</span>
+              <span data-text="hero.badge3">100% Towards Seva</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== About the temple ===== -->
+      <section class="section" id="about" data-section="about" data-style="1">
+        <div class="container about reveal">
+          <div class="about__media">
+            <img
+              src="images/temple-about.jpg"
+              data-image="about.image"
+              alt="Our temple"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="about__body">
+            <span class="eyebrow" data-text="about.eyebrow">Our Temple</span>
+            <h2 class="about__title" data-text="about.title">
+              About Our Temple
+            </h2>
+            <p class="about__text" data-text="about.text">
+              Sri Sharadamba Temple (SVBF South) serves devotees through daily
+              poojas, festivals, cultural programs and community seva.
+            </p>
+            <a class="about__more" href="about.html">
+              Read More <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Seva hampers ===== -->
+      <section class="section" id="hampers" data-section="combos" data-style="1">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-text="combos.eyebrow">
+              Sponsor a Seva
+            </span>
+            <h2 class="section-title" data-text="combos.title">
+              Choose Your Seva Hamper
+            </h2>
+            <p class="section-subtitle" data-text="combos.subtitle">
+              Your donation will be used for Daily Poojas, Festivals, Cultural
+              Programs and Community Seva.
+            </p>
+          </div>
+
+          <div class="product-grid" data-product-grid>
+            <!-- Combos render here from the Apps Script API -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Trust / promises ===== -->
+      <section
+        class="section section--tight"
+        data-section="promise"
+        data-style="1"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-text="promise.eyebrow">
+              Why sponsor with us
+            </span>
+            <h2 class="section-title" data-text="promise.title">
+              Trusted by Devotees
+            </h2>
+          </div>
+
+          <div class="promise-strip reveal">
+            <div class="promise">
+              <span class="promise__icon promise__icon--lotus" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21c-4.2 0-7.6-2.7-8.6-6.3 1.2-.8 2.6-1.2 4.1-1.2.7 0 1.4.1 2 .3" />
+                  <path d="M12 21c4.2 0 7.6-2.7 8.6-6.3-1.2-.8-2.6-1.2-4.1-1.2-.7 0-1.4.1-2 .3" />
+                  <path d="M12 21c-2.6 0-4.7-2.9-4.7-6.4 0-1.3.3-2.5.8-3.5" />
+                  <path d="M12 21c2.6 0 4.7-2.9 4.7-6.4 0-1.3-.3-2.5-.8-3.5" />
+                  <path d="M12 21c1.9-2.7 3-6 3-9.4 0-3-1.1-5.7-3-7.6-1.9 1.9-3 4.6-3 7.6 0 3.4 1.1 6.7 3 9.4z" />
+                </svg>
+              </span>
+              <div class="promise__body">
+                <h3 class="promise__title" data-text="promise.item1Title">
+                  Sourced from India
+                </h3>
+                <p data-text="promise.item1Text">
+                  Every item is sourced and packed fresh by our partners in
+                  India.
+                </p>
+              </div>
+            </div>
+
+            <div class="promise">
+              <span class="promise__icon promise__icon--truck" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7h10v9H3z" />
+                  <path d="M13 10.5h3.6l3.4 3.2V16h-7z" />
+                  <circle cx="7.4" cy="17.6" r="1.7" />
+                  <circle cx="16.8" cy="17.6" r="1.7" />
+                  <path d="M1.5 9.5h3M1.5 12.5h2.5" />
+                </svg>
+              </span>
+              <div class="promise__body">
+                <h3 class="promise__title" data-text="promise.item2Title">
+                  Delivered to the Temple
+                </h3>
+                <p data-text="promise.item2Text">
+                  Your hamper is delivered directly to SVBF South, Houston, TX.
+                </p>
+              </div>
+            </div>
+
+            <div class="promise">
+              <span class="promise__icon promise__icon--heart" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 20.3 4.6 13a4.6 4.6 0 0 1 0-6.5 4.6 4.6 0 0 1 6.5 0l.9.9.9-.9a4.6 4.6 0 0 1 6.5 0 4.6 4.6 0 0 1 0 6.5z"
+                  />
+                </svg>
+              </span>
+              <div class="promise__body">
+                <h3 class="promise__title" data-text="promise.item3Title">
+                  100% Towards Seva
+                </h3>
+                <p data-text="promise.item3Text">
+                  Your donation goes to Temple Poojas, Festivals and Community
+                  Seva.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Three steps ===== -->
+      <section
+        class="section"
+        id="how-it-works"
+        data-section="steps"
+        data-style="1"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-text="steps.eyebrow">How it works</span>
+            <h2 class="section-title" data-text="steps.title">
+              From India to Your Temple
+            </h2>
+            <p class="section-subtitle" data-text="steps.subtitle">
+              In Three Simple Steps
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step-card reveal">
+              <div class="step-card__num" aria-hidden="true">1</div>
+              <div class="step-card__body">
+                <h3 class="step-card__title" data-text="steps.item1Title">
+                  Choose Your Seva
+                </h3>
+                <p class="step-card__text" data-text="steps.item1Text">
+                  Pick the hamper you wish to sponsor and complete a simple,
+                  two-minute donation.
+                </p>
+              </div>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-card__num" aria-hidden="true">2</div>
+              <div class="step-card__body">
+                <h3 class="step-card__title" data-text="steps.item2Title">
+                  We Prepare Fresh Offerings
+                </h3>
+                <p class="step-card__text" data-text="steps.item2Text">
+                  Our partners in India source and pack your offering fresh,
+                  with complete care and purity.
+                </p>
+              </div>
+            </article>
+
+            <article class="step-card reveal">
+              <div class="step-card__num" aria-hidden="true">3</div>
+              <div class="step-card__body">
+                <h3 class="step-card__title" data-text="steps.item3Title">
+                  Delivered To Your Temple
+                </h3>
+                <p class="step-card__text" data-text="steps.item3Text">
+                  The hamper reaches the partnered temple in the USA and is
+                  offered on your behalf.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section
+        class="section section--tight"
+        id="contact"
+        data-section="contact"
+        data-style="1"
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-text="contact.eyebrow">Contact</span>
+            <h2 class="section-title" data-text="contact.title">
+              We Are Here To Help
+            </h2>
+          </div>
+
+          <div class="contact-card reveal">
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">&#128331;</span>
+              <div>
+                <p class="contact-item__label">Temple</p>
+                <p class="contact-item__value" data-temple-name>
+                  SVBF South (Sri Sharadamba Temple)
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">&#9993;</span>
+              <div>
+                <p class="contact-item__label">Email</p>
+                <p class="contact-item__value">
+                  <a data-contact-email>Added in Settings</a>
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">&#128222;</span>
+              <div>
+                <p class="contact-item__label">Phone</p>
+                <p class="contact-item__value">
+                  <a data-contact-phone>Added in Settings</a>
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">&#128205;</span>
+              <div>
+                <p class="contact-item__label">Temple Address</p>
+                <p class="contact-item__value" data-temple-address>
+                  Address will appear here once settings are loaded.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer" data-section="footer" data-style="1">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <span class="brand">
+              <img
+            class="brand__mark"
+            src="images/groupkart_icon_variant.png"
+            data-image="brand.logo"
+            alt=""
+          />
+              <span class="brand__text">
+                <span data-text="brand.name">SVBF South</span>
+                <small data-text="brand.subname">Sri Sharadamba Temple</small>
+              </span>
+            </span>
+            <p class="footer__desc" data-text="footer.text">
+              Meaningful Donations. Divine Impact. Sponsor authentic Seva
+              offerings sourced directly from India and delivered to SVBF South,
+              Houston, TX.
+            </p>
+          </div>
+
+          <div>
+            <p class="footer__heading">Explore</p>
+            <ul class="footer__list">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="#hampers">Seva Hampers</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer__heading">Contact</p>
+            <ul class="footer__list">
+              <li><a data-contact-email>Added in Settings</a></li>
+              <li><a data-contact-phone>Added in Settings</a></li>
+              <li data-temple-name>SVBF South (Sri Sharadamba Temple)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>
+            &copy; <span data-year>2026</span>
+            <span data-text="brand.name">SVBF South</span>. All rights reserved.
+          </span>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== Cart drawer (unchanged) ===== -->
+    <div class="drawer-overlay" data-drawer-overlay data-close-cart></div>
+
+    <aside
+      class="drawer"
+      data-drawer
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your Seva basket"
+    >
+      <div class="drawer__head">
+        <h2 class="drawer__title">Your Seva Basket</h2>
+        <button
+          class="drawer__close"
+          type="button"
+          data-close-cart
+          aria-label="Close basket"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="drawer__body" data-drawer-body></div>
+
+      <div class="drawer__foot" data-drawer-foot hidden>
+        <div class="summary-card">
+          <p class="summary-card__title">Order Summary</p>
+          <div class="summary-row">
+            <span>Subtotal <span data-drawer-count>(0 items)</span></span>
+            <span data-drawer-subtotal>$0.00</span>
+          </div>
+          <div class="summary-row summary-row--total">
+            <span>Total</span>
+            <span data-drawer-total>$0.00</span>
+          </div>
+        </div>
+
+        <p class="secure-note">
+          <span class="secure-note__icon" aria-hidden="true">&#128274;</span>
+          <span>
+            <strong>Secure Checkout</strong>
+            Your donation is safe and secured.
+          </span>
+        </p>
+
+        <button class="btn btn--primary btn--block" type="button" data-go-checkout>
+          Proceed To Checkout
+        </button>
+
+        <div class="pay-methods">
+          <p class="pay-methods__label">We accept</p>
+          <ul class="pay-methods__list">
+            <li>VISA</li>
+            <li>Mastercard</li>
+            <li>Amex</li>
+            <li>Discover</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Bottom tab bar (mobile only) ===== -->
+    <nav class="bottom-nav" data-bottom-nav aria-label="Quick navigation">
+      <a class="bottom-nav__item is-active" href="#top" data-bottom-link="top">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.6 12 3.3l9 7.3V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+        </svg>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav__item" href="#hampers" data-bottom-link="hampers">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 8.5h17v3h-17zM5 11.5h14V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM12 8.5V21" />
+          <path d="M12 8.5S9.8 3.4 7.6 4.6 12 8.5 12 8.5zm0 0s2.2-5.1 4.4-3.9S12 8.5 12 8.5z" />
+        </svg>
+        <span>Seva Hampers</span>
+      </a>
+      <a class="bottom-nav__item" href="about.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6" />
+          <path d="M12 11.2v5.2M12 7.9h.01" />
+        </svg>
+        <span>About</span>
+      </a>
+      <a class="bottom-nav__item" href="#contact" data-bottom-link="contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M21.4 16.9v2.8a1.9 1.9 0 0 1-2.1 1.9 19 19 0 0 1-8.3-3 18.7 18.7 0 0 1-5.7-5.7 19 19 0 0 1-3-8.4A1.9 1.9 0 0 1 4.2 2.5h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.7.6 2.5a1.9 1.9 0 0 1-.4 2L7.9 9.8a15.3 15.3 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.6.5 2.5.6a1.9 1.9 0 0 1 1.7 2z"
+          />
+        </svg>
+        <span>Contact</span>
+      </a>
+    </nav>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

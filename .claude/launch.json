@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "temple-mock-api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["dev-tools/mock-api.js"],
+      "port": 8787
+    }
+  ]
+}

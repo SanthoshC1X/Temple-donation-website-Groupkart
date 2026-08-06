@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Complete Your Seva - SVBF South</title>
+    <meta name="description" content="Complete your temple Seva donation securely." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="header-back" href="index.html" aria-label="Back to home">
+          <span aria-hidden="true">&#8249;</span>
+        </a>
+
+        <a class="brand" href="index.html">
+          <img
+            class="brand__mark"
+            src="images/groupkart_icon_variant.png"
+            data-image="brand.logo"
+            alt=""
+          />
+          <span class="brand__text">
+            <span data-text="brand.name">SVBF South</span>
+            <small data-text="brand.subname">Sri Sharadamba Temple</small>
+          </span>
+        </a>
+
+        <nav class="nav" data-nav aria-label="Main navigation">
+          <a class="nav__link" href="index.html">Home</a>
+          <a class="nav__link" href="about.html">About</a>
+          <a class="nav__link" href="index.html#hampers">Seva Hampers</a>
+          <a class="nav__link" href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="cart-btn" href="index.html#hampers">
+            <span aria-hidden="true">&#128722;</span>
+            <span class="cart-btn__label">Cart</span>
+            <span class="cart-btn__count" data-cart-count hidden>0</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container page-head">
+        <span class="eyebrow">Almost done</span>
+        <h1 class="section-title">Checkout</h1>
+        <p class="section-subtitle">
+          Two minutes is all it takes. Your offering is delivered directly to
+          the temple.
+        </p>
+      </div>
+
+      <div class="container section--tight">
+        <form class="checkout-grid" data-checkout-form novalidate>
+          <!-- Left column -->
+          <div data-checkout-main>
+            <section class="panel" data-step="1">
+              <h2 class="panel__title">Your Details</h2>
+
+              <div class="field">
+                <label class="field__label" for="customer-name">Name</label>
+                <input
+                  class="field__input"
+                  id="customer-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  required
+                />
+                <p class="field__error" data-error-for="customer-name">
+                  Please enter your name.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="customer-email">Email</label>
+                <input
+                  class="field__input"
+                  id="customer-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                />
+                <p class="field__error" data-error-for="customer-email">
+                  Please enter a valid email address.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="customer-phone">
+                  Phone Number
+                </label>
+                <input
+                  class="field__input"
+                  id="customer-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+1 555 000 1234"
+                  required
+                />
+                <p class="field__error" data-error-for="customer-phone">
+                  Please enter your phone number.
+                </p>
+              </div>
+            </section>
+
+            <section class="panel" data-step="2">
+              <h2 class="panel__title">Delivery To Temple</h2>
+              <div class="address-box">
+                <p class="address-box__name" data-temple-name>
+                  SVBF South (Sri Sharadamba Temple)
+                </p>
+                <p data-temple-address>
+                  Address will appear here once settings are loaded.
+                </p>
+              </div>
+              <p class="address-note">
+                All items are sourced from India and delivered to SVBF South,
+                Houston, TX. No personal shipping address is required.
+              </p>
+            </section>
+
+            <section class="panel" data-step="4">
+              <h2 class="panel__title">
+                Payment
+                <span class="panel__badge">
+                  <span aria-hidden="true">&#128274;</span> Secure Payment
+                </span>
+              </h2>
+              <div class="stripe-mount" data-stripe-payment>
+                <p class="section-subtitle">Loading secure payment...</p>
+              </div>
+              <div class="form-alert" data-form-alert role="alert"></div>
+            </section>
+          </div>
+
+          <!-- Right column -->
+          <aside class="panel panel--sticky" data-step="3">
+            <h2 class="panel__title">Order Summary</h2>
+
+            <div data-order-lines></div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span data-summary-subtotal>$0.00</span>
+            </div>
+
+            <div class="summary-row summary-row--total">
+              <span>Total (USD)</span>
+              <span data-summary-total>$0.00</span>
+            </div>
+
+            <button
+              class="btn btn--primary btn--block btn--lg"
+              type="submit"
+              data-pay-button
+            >
+              Complete Donation
+            </button>
+
+            <p class="pay-note">
+              Secured by Stripe. Your card details never touch our servers.
+            </p>
+          </aside>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__bottom">
+          <span>
+            &copy; <span data-year>2026</span> SVBF South (Sri Sharadamba
+            Temple). All rights reserved.
+          </span>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>

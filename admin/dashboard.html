@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - SVBF South Admin</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body data-page="dashboard">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img class="sidebar__mark" src="../images/groupkart_icon_variant.png" alt="" />
+          <span>Seva Admin</span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Admin navigation">
+          <a class="sidebar__link is-active" href="dashboard.html">Dashboard</a>
+          <a class="sidebar__link" href="products.html">Products</a>
+          <a class="sidebar__link" href="orders.html">Orders</a>
+          <a class="sidebar__link" href="settings.html">Settings</a>
+        </nav>
+
+        <button class="sidebar__logout" type="button" data-logout>Logout</button>
+      </aside>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p>A quick view of today's Seva activity.</p>
+          </div>
+          <a class="btn btn--outline" href="../index.html" target="_blank">
+            View site
+          </a>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <p class="stat-card__label">Today's Orders</p>
+            <p class="stat-card__value" data-stat-today>-</p>
+            <p class="stat-card__hint" data-stat-total>&nbsp;</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-card__label">Revenue</p>
+            <p class="stat-card__value" data-stat-revenue>-</p>
+            <p class="stat-card__hint">All donations received</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-card__label">Products</p>
+            <p class="stat-card__value" data-stat-products>-</p>
+            <p class="stat-card__hint">Seva Hampers in the catalogue</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-card__label">Customers</p>
+            <p class="stat-card__value" data-stat-customers>-</p>
+            <p class="stat-card__hint">Unique devotees by email</p>
+          </article>
+        </div>
+
+        <section class="card">
+          <h2 class="stat-card__label">Quick actions</h2>
+          <p class="stat-card__hint">
+            Manage the catalogue, review donations, or update the temple details
+            shown on the website.
+          </p>
+          <div class="form-actions">
+            <a class="btn btn--outline" href="orders.html">View orders</a>
+            <a class="btn btn--outline" href="settings.html">Edit settings</a>
+            <a class="btn btn--primary" href="products.html">Manage products</a>
+          </div>
+        </section>
+
+        <div class="alert alert--error" data-alert role="alert"></div>
+      </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

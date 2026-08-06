@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products - SVBF South Admin</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body data-page="products">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img class="sidebar__mark" src="../images/groupkart_icon_variant.png" alt="" />
+          <span>Seva Admin</span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Admin navigation">
+          <a class="sidebar__link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar__link is-active" href="products.html">Products</a>
+          <a class="sidebar__link" href="orders.html">Orders</a>
+          <a class="sidebar__link" href="settings.html">Settings</a>
+        </nav>
+
+        <button class="sidebar__logout" type="button" data-logout>Logout</button>
+      </aside>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Products</h1>
+            <p>Seva Hampers shown on the donation website.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Tagline</th>
+                <th>Includes</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-products-body>
+              <tr>
+                <td colspan="7">
+                  <div class="state">Loading products...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert--error" data-alert role="alert"></div>
+      </main>
+    </div>
+
+    <button class="fab" type="button" data-add-product>+ Add Product</button>
+
+    <!-- Add / edit modal -->
+    <div
+      class="modal"
+      data-modal
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product details"
+    >
+      <div class="modal__panel">
+        <div class="modal__head">
+          <h2 class="modal__title" data-modal-title>Add Product</h2>
+          <button
+            class="modal__close"
+            type="button"
+            data-close-modal
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form data-product-form novalidate>
+          <input type="hidden" id="product-id" />
+
+          <div class="field">
+            <label class="field__label" for="product-image">Image</label>
+            <div class="image-field">
+              <img
+                class="image-field__preview"
+                alt=""
+                data-preview-for="product-image"
+              />
+              <div class="image-field__body">
+                <div class="upload-zone" data-upload-for="product-image">
+                  <label class="upload-zone__btn">
+                    Choose file
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      data-file-input
+                    />
+                  </label>
+                  <span class="upload-zone__text">or drag an image here</span>
+                  <span class="upload-zone__status" data-upload-status></span>
+                </div>
+                <input
+                  class="field__input"
+                  id="product-image"
+                  type="text"
+                  placeholder="or paste an image URL"
+                  data-image-input
+                  data-field="product-image"
+                />
+              </div>
+            </div>
+            <p class="field__hint">
+              Upload from this device, or paste a public image URL. Leave blank
+              for a plain card. This is the first slide of the carousel.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="product-gallery">
+              More images (carousel)
+            </label>
+            <div
+              class="upload-zone"
+              data-upload-for="product-gallery"
+              data-upload-append
+            >
+              <label class="upload-zone__btn">
+                Add image
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  data-file-input
+                />
+              </label>
+              <span class="upload-zone__text">or drag more images here</span>
+              <span class="upload-zone__status" data-upload-status></span>
+            </div>
+            <textarea
+              class="field__textarea"
+              id="product-gallery"
+              rows="3"
+              placeholder="One image URL per line"
+              data-image-input
+              data-field="product-gallery"
+            ></textarea>
+            <p class="field__hint">
+              One URL per line. Each becomes an extra slide after the main
+              image, in this order. Leave blank for a single image.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="product-name">Name</label>
+            <input
+              class="field__input"
+              id="product-name"
+              type="text"
+              placeholder="Temple Flower Offering"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="product-tagline">Tagline</label>
+            <input
+              class="field__input"
+              id="product-tagline"
+              type="text"
+              placeholder="For Daily Poojas"
+            />
+            <p class="field__hint">Short line shown under the combo name.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="product-description">
+              Includes (one item per line)
+            </label>
+            <textarea
+              class="field__textarea"
+              id="product-description"
+              placeholder="Brass Deepam (Nilavilakku)&#10;Camphor, Incense, Dhoop&#10;Kumkum, Turmeric, Vibhuti"
+            ></textarea>
+            <p class="field__hint">
+              Each line becomes one bullet on the website card.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="product-price">Price (USD)</label>
+            <input
+              class="field__input"
+              id="product-price"
+              type="number"
+              min="1"
+              step="0.01"
+              placeholder="25"
+              required
+            />
+          </div>
+
+          <label class="field-check">
+            <input type="checkbox" id="product-active" checked />
+            Active (visible on the website)
+          </label>
+
+          <div class="alert alert--error" data-modal-alert role="alert"></div>
+
+          <div class="form-actions">
+            <button class="btn btn--outline" type="button" data-close-modal>
+              Cancel
+            </button>
+            <button class="btn btn--primary" type="submit" data-save-product>
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

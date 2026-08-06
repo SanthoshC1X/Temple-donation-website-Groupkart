@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orders - SVBF South Admin</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#8B1E3F" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body data-page="orders">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <img class="sidebar__mark" src="../images/groupkart_icon_variant.png" alt="" />
+          <span>Seva Admin</span>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Admin navigation">
+          <a class="sidebar__link" href="dashboard.html">Dashboard</a>
+          <a class="sidebar__link" href="products.html">Products</a>
+          <a class="sidebar__link is-active" href="orders.html">Orders</a>
+          <a class="sidebar__link" href="settings.html">Settings</a>
+        </nav>
+
+        <button class="sidebar__logout" type="button" data-logout>Logout</button>
+      </aside>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Orders</h1>
+            <p>Every donation recorded in the Orders sheet. Read only.</p>
+          </div>
+        </div>
+
+        <div class="field search-bar">
+          <label class="field__label" for="order-search">Search</label>
+          <input
+            class="field__input"
+            id="order-search"
+            type="search"
+            placeholder="Order ID, name, email, phone or payment ID"
+            data-order-search
+          />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Products</th>
+                <th>Amount</th>
+                <th>Payment Status</th>
+                <th>Stripe Payment ID</th>
+              </tr>
+            </thead>
+            <tbody data-orders-body>
+              <tr>
+                <td colspan="9">
+                  <div class="state">Loading orders...</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert--error" data-alert role="alert"></div>
+      </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

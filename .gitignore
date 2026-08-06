@@ -1,0 +1,19 @@
+# Secrets - never commit
+.env
+.env.local
+
+# Uploaded images. In production these live in Google Drive; locally the mock
+# backend writes them here.
+images/uploads/
+
+# Local mock backend scratch data. mock-orders.jsonl contains customer names,
+# emails and phone numbers from test runs - keep it out of version control.
+dev-tools/mock-orders.jsonl
+dev-tools/*.tmp
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
